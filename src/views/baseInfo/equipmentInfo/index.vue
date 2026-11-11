@@ -121,10 +121,13 @@
 					<el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
 				</el-form-item>
 			</el-form>
-			<div slot="footer" class="dialog-footer">
-				<el-button type="primary" @click="submitForm">确 定</el-button>
-				<el-button @click="cancel">取 消</el-button>
-			</div>
+			<!-- Vue3 已移除 slot="footer" 写法，必须用 #footer 具名插槽，否则按钮掉到弹窗正文里 -->
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button type="primary" @click="submitForm">确 定</el-button>
+					<el-button @click="cancel">取 消</el-button>
+				</div>
+			</template>
 		</el-dialog>
 	</div>
 </template>
@@ -295,29 +298,22 @@
 			/** 删除按钮操作 */
 			handleDelete(row) {
 				const ids = row.id || this.ids;
-				this.$confirm('是否确认删除设备信息编号为"' + ids + '"的数据项?', "警告", {
-					confirmButtonText: "确定",
-					cancelButtonText: "取消",
-					type: "warning"
-				}).then(function() {
+				// Vue3 项目里没有 this.$confirm，确认框走全局插件 this.$modal.confirm（Element Plus 的 ElMessageBox）
+				this.$modal.confirm('是否确认删除设备信息编号为"' + ids + '"的数据项?').then(() => {
 					return delEquipmentInfo(ids);
 				}).then(() => {
 					this.getList();
 					this.msgSuccess("删除成功");
-				})
+				}).catch(() => {});
 			},
 			/** 导出按钮操作 */
 			handleExport() {
 				const queryParams = this.queryParams;
-				this.$confirm('是否确认导出所有设备信息数据项?', "警告", {
-					confirmButtonText: "确定",
-					cancelButtonText: "取消",
-					type: "warning"
-				}).then(function() {
+				this.$modal.confirm('是否确认导出所有设备信息数据项?').then(() => {
 					return exportEquipmentInfo(queryParams);
 				}).then(response => {
 					this.download(response.msg);
-				})
+				}).catch(() => {});
 			}
 		}
 	};

@@ -20,30 +20,13 @@
 		</el-form>
 
 		<!-- ② 数据表格：题目要求的 6 列，字段名必须和后端实体一致 -->
-		<!--
-			说明：源视图 v_mes_equipment_power_detail 里存在缺值数据
-			（equipment_name 为空、power_consume 为空），直接显示会是一片空白，
-			所以这里用 #default 插槽做空值兜底，统一显示为 "-"，不影响真实有值的数据。
-		-->
+		<!-- 列数据原样展示，后端返回什么就显示什么，不做空值兜底 -->
 		<el-table v-loading="loading" :data="reportList">
-			<el-table-column label="设备名称" align="center" prop="equipmentName">
-				<template #default="scope">
-					<span>{{ scope.row.equipmentName || '-' }}</span>
-				</template>
-			</el-table-column>
+			<el-table-column label="设备名称" align="center" prop="equipmentName" />
 			<el-table-column label="已产数量" align="center" prop="productQuantity" />
-			<el-table-column label="单位耗电量" align="center" prop="powerConsume">
-				<template #default="scope">
-					<span>{{ scope.row.powerConsume === null || scope.row.powerConsume === undefined ? '-' : scope.row.powerConsume }}</span>
-				</template>
-			</el-table-column>
+			<el-table-column label="单位耗电量" align="center" prop="powerConsume" />
 			<el-table-column label="总耗电量" align="center" prop="totalPowerConsume" />
-			<el-table-column label="单位碳排放" align="center" prop="carbonEmission">
-				<template #default="scope">
-					<!-- 单位耗电量本身为空时，算出来的 0 是假数据，显示 "-" 更准确 -->
-					<span>{{ scope.row.powerConsume === null || scope.row.powerConsume === undefined ? '-' : scope.row.carbonEmission }}</span>
-				</template>
-			</el-table-column>
+			<el-table-column label="单位碳排放" align="center" prop="carbonEmission" />
 			<el-table-column label="总碳排放" align="center" prop="totalCarbonEmission" />
 		</el-table>
 
