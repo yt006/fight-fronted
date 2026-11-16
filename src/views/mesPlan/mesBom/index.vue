@@ -151,19 +151,12 @@
       </div>
     </template>
   </el-dialog>
-   <!-- <el-dialog title="选择物料档案" v-model="materialOpen" >
-		
-	</el-dialog> -->
-	<MaterialSelect :open="masterialSelectOpen" @onCancel="handleMaterialCancel"
-		@onSelected="handleMaterialSelected"></MaterialSelect>
 </div>
 </template>
 
 <script setup name="MesBom">
   import { listMesBom, getMesBom, delMesBom, addMesBom, updateMesBom, exportMesBom } from "@/api/mesPlan/mesBom";
   import {  ElMessageBox } from 'element-plus'
-  import MaterialSelect from "@/components/Material/MaterialSelect";
-import { ref } from "vue";
 
 
 
@@ -171,8 +164,6 @@ import { ref } from "vue";
 
   const mesBomList = ref([]);
   const mesProductBomDetailList = ref([]);
-  const materialSelectOpen = ref(false);
-  const chooseIndex = ref(-1);
   const open = ref(false);
   const loading = ref(true);
   const showSearch = ref(true);
@@ -212,16 +203,6 @@ import { ref } from "vue";
       total.value = response.total;
       loading.value = false;
     });
-  }
-  
-  /** 打开选择物料档案 */
-  function openMaterial(index){
-	  chooseIndex.value = index === undefined ? -1 : index;
-	  materialSelectOpen.value = true;
-  }
-  /** 取消 */
-  function handleMaterialCancel(){
-	  materialSelectOpen.value = false;
   }
 
   // 取消按钮
