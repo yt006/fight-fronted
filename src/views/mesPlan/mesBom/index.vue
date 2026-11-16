@@ -95,9 +95,15 @@
       <el-form-item label="名称" prop="name">
         <el-input v-model="form.name" placeholder="请输入名称"/>
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
-        <el-input v-model="form.productId" placeholder="请选择产品" />
+      <el-form-item label="产品">
+			  <el-input v-model="form.productName" readonly />
       </el-form-item>
+	  <el-form-item label="产品模型">
+		  <el-select v-model="form.productId" placeholder="请选择产品模型">
+			 <el-option v-for="m in productOptions" :key="m.id" />
+			  
+		  </el-select>
+	  </el-form-item>
       <el-form-item label="描述" prop="description">
         <el-input v-model="form.description" type="textarea" placeholder="请输入内容"/>
       </el-form-item>
@@ -116,9 +122,16 @@
         <el-table-column label="序号" align="center" prop="index" width="50"/>
         <el-table-column label="物料" prop="materialId" width="150">
           <template #default="scope">
-            <el-input v-model="scope.row.materialId" placeholder="请输入物料"/>
+            <el-input v-model="scope.row.materialId" placeholder="请输入物料" >
+			<template #append>
+				<el-button  @click="openMaterial" >选择</el-button>
+			 </template>
+			</el-input>
           </template>
         </el-table-column>
+		<el-table-column label="型号" prop="materialModel" />
+		<el-table-column label="规格" prop="materialSpecification" />
+		<el-table-column label="单位" prop="materialUnit" />
         <el-table-column label="用量" prop="usage" width="150">
           <template #default="scope">
             <el-input v-model="scope.row.usage" placeholder="请输入用量"/>
@@ -138,17 +151,28 @@
       </div>
     </template>
   </el-dialog>
+   <!-- <el-dialog title="选择物料档案" v-model="materialOpen" >
+		
+	</el-dialog> -->
+	<MaterialSelect :open="masterialSelectOpen" @onCancel="handleMaterialCancel"
+		@onSelected="handleMaterialSelected"></MaterialSelect>
 </div>
 </template>
 
 <script setup name="MesBom">
   import { listMesBom, getMesBom, delMesBom, addMesBom, updateMesBom, exportMesBom } from "@/api/mesPlan/mesBom";
   import {  ElMessageBox } from 'element-plus'
+  import MaterialSelect from "@/components/Material/MaterialSelect";
+import { ref } from "vue";
+
+
 
   const {proxy} = getCurrentInstance();
 
   const mesBomList = ref([]);
   const mesProductBomDetailList = ref([]);
+  const materialSelectOpen = ref(false);
+  const chooseIndex = ref(-1);
   const open = ref(false);
   const loading = ref(true);
   const showSearch = ref(true);
@@ -188,6 +212,16 @@
       total.value = response.total;
       loading.value = false;
     });
+  }
+  
+  /** 打开选择物料档案 */
+  function openMaterial(index){
+	  chooseIndex.value = index === undefined ? -1 : index;
+	  materialSelectOpen.value = true;
+  }
+  /** 取消 */
+  function handleMaterialCancel(){
+	  materialSelectOpen.value = false;
   }
 
   // 取消按钮
