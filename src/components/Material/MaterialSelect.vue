@@ -129,6 +129,7 @@ export default {
   },
   created() {
     this.getDicts("material_type").then(response => {
+		// console.log(response);
       this.typeOptions = response.data;
     });
   },

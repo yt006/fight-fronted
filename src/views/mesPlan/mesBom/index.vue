@@ -100,7 +100,7 @@
       </el-form-item>
 	  <el-form-item label="产品模型">
 		  <el-select v-model="form.productId" placeholder="请选择产品模型">
-			 <el-option v-for="m in productOptions" :key="m.id" />
+			 <el-option v-for="m in productOptions" :key="m.id" :label="m.modelName" :value="m.id"/>
 			  
 		  </el-select>
 	  </el-form-item>
@@ -120,11 +120,11 @@
                 @selection-change="handleMesProductBomDetailSelectionChange" ref="mesProductBomDetail">
         <el-table-column type="selection" width="50" align="center"/>
         <el-table-column label="序号" align="center" prop="index" width="50"/>
-        <el-table-column label="物料" prop="materialId" width="150">
+        <el-table-column label="物料" prop="materialName" width="180">
           <template #default="scope">
-            <el-input v-model="scope.row.materialId" placeholder="请输入物料" >
+            <el-input v-model="scope.row.materialName" placeholder="请输入物料" >
 			<template #append>
-				<el-button  @click="openMaterial" >选择</el-button>
+				<el-button  @click="openMaterial(scope.$index)">选择</el-button>
 			 </template>
 			</el-input>
           </template>
@@ -151,13 +151,20 @@
       </div>
     </template>
   </el-dialog>
+  <!-- 选择物料档案 -->
+  <MaterialSelect :open="materialSelectOpen" @onCancel="handleMaterialCancel"
+    @onSelected="handleMaterialSelected"></MaterialSelect>
 </div>
 </template>
 
 <script setup name="MesBom">
   import { listMesBom, getMesBom, delMesBom, addMesBom, updateMesBom, exportMesBom } from "@/api/mesPlan/mesBom";
   import {  ElMessageBox } from 'element-plus'
+  import { listProductModel } from "@/api/mesModel/productModel";
 
+  //import {MaterialSelect} from '@/components/Material/MaterialSelect';
+  import MaterialSelect from '@/components/Material/MaterialSelect';
+import { Value } from "sass";
 
 
   const {proxy} = getCurrentInstance();
@@ -172,7 +179,11 @@
   const single = ref(true);
   const multiple = ref(true);
   const total = ref(0);
+  const productOptions = ref([]);
+  const chooseIndex = ref(-1);
   const title = ref("");
+  const materialSelectOpen = ref(false);
+
 
   const data = reactive({
     form: {},
@@ -192,6 +203,31 @@
       ],
     }
   });
+   
+	  function openMaterial(index) {
+	    chooseIndex.value = index;
+	    materialSelectOpen.value = true;
+	  }
+	   function handleMaterialSelected(list) {
+	     if (list && list.length > 0) {
+	       const material = list[0];
+	       const row = mesProductBomDetailList.value[chooseIndex.value];
+	       if (row) {
+	         row.materialId = material.id;
+	         row.materialName = material.name;
+	         row.materialModel = material.model;
+	         row.materialSpecification = material.specification;
+	         row.materialUnit = material.unit;
+	       }
+	     }
+	     materialSelectOpen.value = false;
+	   }
+
+	   function handleMaterialCancel(){
+	     materialSelectOpen.value= false;
+	   }
+   
+	
 
   const {queryParams, form, rules} = toRefs(data);
 
@@ -204,6 +240,12 @@
       loading.value = false;
     });
   }
+  function getProductModelOptions() {
+    listProductModel({ pageNum: 1, pageSize: 100 }).then(response => {
+      productOptions.value = response.rows;
+    });
+  }
+
 
   // 取消按钮
   function cancel() {
@@ -241,6 +283,7 @@
   /** 新增按钮操作 */
   function handleAdd() {
     reset();
+	getProductModelOptions()
     open.value = true;
     title.value = "添加产品BOM单";
   }
@@ -252,7 +295,8 @@
     getMesBom(_id).then(response => {
       form.value = response.data;
       mesProductBomDetailList.value = response.data.mesProductBomDetailList;
-      open.value = true;
+      getProductModelOptions()
+	  open.value = true;
       title.value = "修改产品BOM单";
     });
   }
