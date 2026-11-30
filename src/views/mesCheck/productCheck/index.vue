@@ -17,7 +17,7 @@
                       @keyup.enter="handleQuery"
                   />
                 </el-form-item>
-                                                                                                                                                                                  <el-form-item label="检验批次" prop="materialBatchNo">
+				<el-form-item label="检验批次" prop="materialBatchNo">
                   <el-input
                       v-model="queryParams.materialBatchNo"
                       placeholder="请输入检验批次"
@@ -25,7 +25,7 @@
                       @keyup.enter="handleQuery"
                   />
                 </el-form-item>
-                                                                                                  <el-form-item label="生产日期" style="width: 308px">
+                                 <el-form-item label="生产日期" style="width: 308px">
                   <el-date-picker
                       v-model="daterangeProductDate"
                       value-format="YYYY-MM-DD"
@@ -126,10 +126,10 @@
                                                         <el-table-column label="检验批次" align="center" prop="materialBatchNo"/>
 														<el-table-column label="产品名称" align="center" prop="productName"/>
                                                         <el-table-column label="生产日期" align="center" prop="productDate" width="180">
-              <template #default="scope">
-                <span>{{ parseTime(scope.row.productDate, '{y}-{m}-{d}') }}</span>
-              </template>
-            </el-table-column>
+															<template #default="scope">
+																<span>{{ parseTime(scope.row.productDate, '{y}-{m}-{d}') }}</span>
+															</template>
+														</el-table-column>
 														  <el-table-column label="检验项" align="center" prop="checkItemName"/>
                                                           <el-table-column label="生产数量" align="center" prop="productQuantity"/>
                                                           <el-table-column label="抽检数量" align="center" prop="checkQuantity"/>
@@ -141,8 +141,8 @@
                                       <dict-tag :options="mes_check_result" :value="scope.row.checkResult"/>
                                 </template>
             </el-table-column>
-                                                          <el-table-column label="检验人" align="center" prop="checkUser"/>
-                                                          <el-table-column label="检验时间" align="center" prop="checkDate" width="180">
+            <el-table-column label="检验人" align="center" prop="checkUser"/>
+            <el-table-column label="检验时间" align="center" prop="checkDate" width="180">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.checkDate, '{y}-{m}-{d}') }}</span>
               </template>
