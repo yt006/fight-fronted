@@ -70,8 +70,7 @@
 				</el-form-item>
 				<el-form-item label="产品模型">
 					<el-select v-model="form.productId" placeholder="请选择产品模型">
-						<el-option v-for="m in productOption" :key="m.id" :value="m.productId"
-							:label="m.productName" />
+						<el-option v-for="m in productOption" :key="m.id" :value="m.productId" :label="m.productName" />
 					</el-select>
 				</el-form-item>
 				<el-form-item label="描述" prop="description">
@@ -210,7 +209,7 @@
 	}
 
 	function projectOpen() {
-		
+
 	}
 
 	/** 查询产品BOM单列表 */
