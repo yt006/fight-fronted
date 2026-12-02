@@ -32,8 +32,8 @@
 					<el-option v-for="dict in apply_status" :key="dict.value" :label="dict.label" :value="dict.value" />
 				</el-select>
 			</el-form-item>
-			<el-form-item label="审核人" prop="auditUser">
-				<el-select v-model="queryParams.auditUser" placeholder="请选择审核人" clearable>
+			<el-form-item label="审核人" prop="auditUserName">
+				<el-select v-model="queryParams.auditUserName" placeholder="请选择审核人" clearable>
 					<el-option v-for="u in userOptions" :key="u.userId" :label="u.nickName" :value="u.userId" />
 				</el-select>
 			</el-form-item>
