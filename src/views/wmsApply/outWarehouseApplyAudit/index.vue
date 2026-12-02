@@ -232,60 +232,24 @@
 	const {
 		proxy
 	} = getCurrentInstance();
-
-
-
-
-
-
-
 	const {
 		biz_type
 	} = proxy.useDict('biz_type')
-
-
-
-
-
-
 	const {
 		contract_type
 	} = proxy.useDict('contract_type')
-
-
 	const {
 		wms_apply_type
 	} = proxy.useDict('wms_apply_type')
-
-
-
-
-
-
 	const {
 		apply_status
 	} = proxy.useDict('apply_status')
-
-
-
-
-
-
 	const {
 		audit_status
 	} = proxy.useDict('audit_status')
-
-
-
-
-
-
 	const {
 		out_warehouse_status
 	} = proxy.useDict('out_warehouse_status')
-
-
-
 	const outWarehouseApplyAuditList = ref([]);
 	const open = ref(false);
 	const loading = ref(true);
