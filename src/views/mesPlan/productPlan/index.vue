@@ -1,55 +1,52 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-			<el-form-item label="订单编号" prop="orderId">
-				<el-input v-model="queryParams.orderId" placeholder="请输入订单编号" clearable @keyup.enter="handleQuery" />
-			</el-form-item>
 			<el-form-item label="项目编号" prop="projectId">
-				<el-input v-model="queryParams.projectId" placeholder="请输入项目编号" clearable @keyup.enter="handleQuery" />
+				<el-select v-model="queryParams.projectId" placeholder="请选择项目编号" clearable>
+					<el-option label="请选择字典生成" value="" />
+				</el-select>
 			</el-form-item>
-			<el-form-item label="生产计划号" prop="serialNo">
-				<el-input v-model="queryParams.serialNo" placeholder="请输入生产计划号" clearable @keyup.enter="handleQuery" />
+
+			<el-form-item label="计划号" prop="serialNo">
+				<el-input v-model="queryParams.serialNo" placeholder="请输入计划号" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
 			<el-form-item label="名称" prop="name">
 				<el-input v-model="queryParams.name" placeholder="请输入名称" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="交货日期" prop="deliveryDate">
-				<el-date-picker clearable v-model="queryParams.deliveryDate" type="date" value-format="YYYY-MM-DD"
-					placeholder="请选择交货日期">
-				</el-date-picker>
+			<el-form-item label="交货日期" style="width: 308px">
+				<el-date-picker v-model="daterangeDeliveryDate" value-format="YYYY-MM-DD" type="daterange"
+					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
 			<el-form-item label="申请人" prop="applyUser">
-				<el-input v-model="queryParams.applyUser" placeholder="请输入申请人" clearable @keyup.enter="handleQuery" />
-			</el-form-item>
-			<el-form-item label="申请时间" prop="applyTime">
-				<el-date-picker clearable v-model="queryParams.applyTime" type="date" value-format="YYYY-MM-DD"
-					placeholder="请选择申请时间">
-				</el-date-picker>
-			</el-form-item>
-			<el-form-item label="申请状态：0未提交1待审核" prop="applyStatus">
-				<el-select v-model="queryParams.applyStatus" placeholder="请选择申请状态：0未提交1待审核" clearable>
+				<el-select v-model="queryParams.applyUser" placeholder="请选择申请人" clearable>
 					<el-option label="请选择字典生成" value="" />
 				</el-select>
 			</el-form-item>
 
+			<el-form-item label="申请时间" style="width: 308px">
+				<el-date-picker v-model="daterangeApplyTime" value-format="YYYY-MM-DD" type="daterange"
+					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+			</el-form-item>
+			<el-form-item label="申请状态" prop="applyStatus">
+				<el-select v-model="queryParams.applyStatus" placeholder="请选择申请状态" clearable>
+					<el-option v-for="dict in apply_status" :key="dict.value" :label="dict.label" :value="dict.value" />
+				</el-select>
+			</el-form-item>
 			<el-form-item label="审核人" prop="auditUser">
-				<el-input v-model="queryParams.auditUser" placeholder="请输入审核人" clearable @keyup.enter="handleQuery" />
-			</el-form-item>
-			<el-form-item label="审核时间" prop="auditTime">
-				<el-date-picker clearable v-model="queryParams.auditTime" type="date" value-format="YYYY-MM-DD"
-					placeholder="请选择审核时间">
-				</el-date-picker>
-			</el-form-item>
-			<el-form-item label="审核意见" prop="auditComment">
-				<el-input v-model="queryParams.auditComment" placeholder="请输入审核意见" clearable
-					@keyup.enter="handleQuery" />
-			</el-form-item>
-			<el-form-item label="审核状态：0审核：未通过1审核通过" prop="auditStatus">
-				<el-select v-model="queryParams.auditStatus" placeholder="请选择审核状态：0审核：未通过1审核通过" clearable>
+				<el-select v-model="queryParams.auditUser" placeholder="请选择审核人" clearable>
 					<el-option label="请选择字典生成" value="" />
 				</el-select>
 			</el-form-item>
 
+			<el-form-item label="审核时间" style="width: 308px">
+				<el-date-picker v-model="daterangeAuditTime" value-format="YYYY-MM-DD" type="daterange"
+					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+			</el-form-item>
+			<el-form-item label="审核状态" prop="auditStatus">
+				<el-select v-model="queryParams.auditStatus" placeholder="请选择审核状态" clearable>
+					<el-option v-for="dict in audit_status" :key="dict.value" :label="dict.label" :value="dict.value" />
+				</el-select>
+			</el-form-item>
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
 				<el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -83,9 +80,7 @@
 		<el-table v-loading="loading" :data="productPlanList" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="55" align="center" />
 			<el-table-column label="编号" align="center" prop="id" />
-			<el-table-column label="订单编号" align="center" prop="orderId" />
-			<el-table-column label="项目编号" align="center" prop="projectId" />
-			<el-table-column label="生产计划号" align="center" prop="serialNo" />
+			<el-table-column label="计划号" align="center" prop="serialNo" />
 			<el-table-column label="名称" align="center" prop="name" />
 			<el-table-column label="交货日期" align="center" prop="deliveryDate" width="180">
 				<template #default="scope">
@@ -98,16 +93,22 @@
 					<span>{{ parseTime(scope.row.applyTime, '{y}-{m}-{d}') }}</span>
 				</template>
 			</el-table-column>
-			<el-table-column label="申请状态：0未提交1待审核" align="center" prop="applyStatus" />
+			<el-table-column label="申请状态" align="center" prop="applyStatus">
+				<template #default="scope">
+					<dict-tag :options="apply_status" :value="scope.row.applyStatus" />
+				</template>
+			</el-table-column>
 			<el-table-column label="审核人" align="center" prop="auditUser" />
 			<el-table-column label="审核时间" align="center" prop="auditTime" width="180">
 				<template #default="scope">
 					<span>{{ parseTime(scope.row.auditTime, '{y}-{m}-{d}') }}</span>
 				</template>
 			</el-table-column>
-			<el-table-column label="审核意见" align="center" prop="auditComment" />
-			<el-table-column label="审核状态：0审核：未通过1审核通过" align="center" prop="auditStatus" />
-			<el-table-column label="备注" align="center" prop="remark" />
+			<el-table-column label="审核状态" align="center" prop="auditStatus">
+				<template #default="scope">
+					<dict-tag :options="audit_status" :value="scope.row.auditStatus" />
+				</template>
+			</el-table-column>
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
@@ -126,14 +127,8 @@
 		<!-- 添加或修改生产计划对话框 -->
 		<el-dialog :title="title" v-model="open" width="1000px" append-to-body>
 			<el-form ref="productPlanRef" :model="form" :rules="rules" label-width="80px">
-				<el-form-item label="订单编号" prop="orderId">
-					<el-input v-model="form.orderId" placeholder="请输入订单编号" />
-				</el-form-item>
-				<el-form-item label="项目编号" prop="projectId">
-					<el-input v-model="form.projectId" placeholder="请输入项目编号" />
-				</el-form-item>
-				<el-form-item label="生产计划号" prop="serialNo">
-					<el-input v-model="form.serialNo" placeholder="请输入生产计划号" />
+				<el-form-item label="计划号" prop="serialNo">
+					<el-input v-model="form.serialNo" placeholder="请输入计划号" />
 				</el-form-item>
 				<el-form-item label="名称" prop="name">
 					<el-input v-model="form.name" placeholder="请输入名称" />
@@ -144,20 +139,25 @@
 					</el-date-picker>
 				</el-form-item>
 				<el-form-item label="申请人" prop="applyUser">
-					<el-input v-model="form.applyUser" placeholder="请输入申请人" />
+					<el-select v-model="form.applyUser" placeholder="请选择申请人">
+						<el-option label="请选择字典生成" value="" />
+					</el-select>
 				</el-form-item>
 				<el-form-item label="申请时间" prop="applyTime">
 					<el-date-picker clearable v-model="form.applyTime" type="date" value-format="YYYY-MM-DD"
 						placeholder="请选择申请时间">
 					</el-date-picker>
 				</el-form-item>
-				<el-form-item label="申请状态：0未提交1待审核" prop="applyStatus">
-					<el-radio-group v-model="form.applyStatus">
-						<el-radio label="1">请选择字典生成</el-radio>
-					</el-radio-group>
+				<el-form-item label="申请状态" prop="applyStatus">
+					<el-select v-model="form.applyStatus" placeholder="请选择申请状态">
+						<el-option v-for="dict in apply_status" :key="dict.value" :label="dict.label"
+							:value="dict.value"></el-option>
+					</el-select>
 				</el-form-item>
 				<el-form-item label="审核人" prop="auditUser">
-					<el-input v-model="form.auditUser" placeholder="请输入审核人" />
+					<el-select v-model="form.auditUser" placeholder="请选择审核人">
+						<el-option label="请选择字典生成" value="" />
+					</el-select>
 				</el-form-item>
 				<el-form-item label="审核时间" prop="auditTime">
 					<el-date-picker clearable v-model="form.auditTime" type="date" value-format="YYYY-MM-DD"
@@ -167,13 +167,11 @@
 				<el-form-item label="审核意见" prop="auditComment">
 					<el-input v-model="form.auditComment" placeholder="请输入审核意见" />
 				</el-form-item>
-				<el-form-item label="审核状态：0审核：未通过1审核通过" prop="auditStatus">
-					<el-radio-group v-model="form.auditStatus">
-						<el-radio label="1">请选择字典生成</el-radio>
-					</el-radio-group>
-				</el-form-item>
-				<el-form-item label="备注" prop="remark">
-					<el-input v-model="form.remark" placeholder="请输入备注" />
+				<el-form-item label="审核状态" prop="auditStatus">
+					<el-select v-model="form.auditStatus" placeholder="请选择审核状态">
+						<el-option v-for="dict in audit_status" :key="dict.value" :label="dict.label"
+							:value="dict.value"></el-option>
+					</el-select>
 				</el-form-item>
 			</el-form>
 			<template #footer>
@@ -218,6 +216,9 @@
 
 
 
+	const {
+		apply_status
+	} = proxy.useDict('apply_status')
 
 
 
@@ -226,6 +227,9 @@
 
 
 
+	const {
+		audit_status
+	} = proxy.useDict('audit_status')
 
 
 
@@ -240,12 +244,14 @@
 	const multiple = ref(true);
 	const total = ref(0);
 	const title = ref("");
+	const daterangeDeliveryDate = ref([]);
+	const daterangeApplyTime = ref([]);
+	const daterangeAuditTime = ref([]);
 	const data = reactive({
 		form: {},
 		queryParams: {
 			pageNum: 1,
 			pageSize: 10,
-			orderId: null,
 			projectId: null,
 			serialNo: null,
 			name: null,
@@ -255,7 +261,6 @@
 			applyStatus: null,
 			auditUser: null,
 			auditTime: null,
-			auditComment: null,
 			auditStatus: null,
 		},
 		rules: {}
@@ -270,6 +275,19 @@
 	/** 查询生产计划列表 */
 	function getList() {
 		loading.value = true;
+		queryParams.value.params = {};
+		if (null != daterangeDeliveryDate && '' != daterangeDeliveryDate) {
+			queryParams.value.params["beginDeliveryDate"] = daterangeDeliveryDate.value[0];
+			queryParams.value.params["endDeliveryDate"] = daterangeDeliveryDate.value[1];
+		}
+		if (null != daterangeApplyTime && '' != daterangeApplyTime) {
+			queryParams.value.params["beginApplyTime"] = daterangeApplyTime.value[0];
+			queryParams.value.params["endApplyTime"] = daterangeApplyTime.value[1];
+		}
+		if (null != daterangeAuditTime && '' != daterangeAuditTime) {
+			queryParams.value.params["beginAuditTime"] = daterangeAuditTime.value[0];
+			queryParams.value.params["endAuditTime"] = daterangeAuditTime.value[1];
+		}
 		listProductPlan(queryParams.value).then(response => {
 			productPlanList.value = response.rows;
 			total.value = response.total;
@@ -312,6 +330,9 @@
 
 	/** 重置按钮操作 */
 	function resetQuery() {
+		daterangeDeliveryDate.value = [];
+		daterangeApplyTime.value = [];
+		daterangeAuditTime.value = [];
 		proxy.resetForm("queryRef");
 		handleQuery();
 	}
