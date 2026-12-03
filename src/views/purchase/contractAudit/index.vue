@@ -79,7 +79,7 @@
 
 		<el-table v-loading="loading" :data="contractAuditList" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="55" align="center" />
-			<el-table-column label="编号" align="center" prop="id" />
+			<el-table-column label="编号" align="center" prop="id"/>
 			<el-table-column label="合同编号" align="center" prop="contractNo" />
 			<el-table-column label="申请编号" align="center" prop="applyNo" />
 			<el-table-column label="供应商" align="center" prop="supplierName" />
@@ -132,22 +132,20 @@
 		<el-dialog :title="title" v-model="open" width="1000px" append-to-body>
 			<el-form ref="contractAuditRef" :model="form" :rules="rules" label-width="80px">
 				<el-form-item label="合同编号" prop="contractNo">
-					<el-input v-model="form.contractNo" placeholder="请输入合同编号" />
+					<el-input v-model="form.contractNo" placeholder="请输入合同编号" disabled/>
 				</el-form-item>
 				<el-form-item label="申请编号" prop="applyNo">
-					<el-input v-model="form.applyNo" placeholder="请输入申请编号" />
+					<el-input v-model="form.applyNo" placeholder="请输入申请编号" disabled/>
 				</el-form-item>
 				<el-form-item label="金额" prop="amount">
-					<el-input v-model="form.amount" placeholder="请输入金额" />
+					<el-input v-model="form.amount" placeholder="请输入金额" disabled/>
 				</el-form-item>
 				<el-form-item label="送货方式" prop="deliveryType">
-					<el-select v-model="form.deliveryType" placeholder="请选择送货方式">
-						<el-option label="请选择字典生成" value="" />
-					</el-select>
+					<el-input v-model="form.deliveryType" placeholder="请输入送货方式" disabled/>
 				</el-form-item>
 				<el-form-item label="签约日期" prop="signDate">
 					<el-date-picker clearable v-model="form.signDate" type="date" value-format="YYYY-MM-DD"
-						placeholder="请选择签约日期">
+						placeholder="请选择签约日期" disabled>
 					</el-date-picker>
 				</el-form-item>
 				<el-form-item label="申请人" prop="applyUserName">
@@ -155,11 +153,11 @@
 				</el-form-item>
 				<el-form-item label="申请时间" prop="applyTime">
 					<el-date-picker clearable v-model="form.applyTime" type="date" value-format="YYYY-MM-DD"
-						placeholder="请选择申请时间">
+						placeholder="请选择申请时间" disabled>
 					</el-date-picker>
 				</el-form-item>
 				<el-form-item label="申请状态" prop="applyStatus">
-					<el-select v-model="form.applyStatus" placeholder="请选择申请状态">
+					<el-select v-model="form.applyStatus" placeholder="请选择申请状态" disabled>
 						<el-option v-for="dict in apply_status" :key="dict.value" :label="dict.label"
 							:value="dict.value"></el-option>
 					</el-select>
@@ -169,11 +167,11 @@
 				</el-form-item>
 				<el-form-item label="审核时间" prop="auditTime">
 					<el-date-picker clearable v-model="form.auditTime" type="date" value-format="YYYY-MM-DD"
-						placeholder="请选择审核时间">
+						placeholder="请选择审核时间" disabled>
 					</el-date-picker>
 				</el-form-item>
 				<el-form-item label="审核状态" prop="auditStatus">
-					<el-select v-model="form.auditStatus" placeholder="请选择审核状态">
+					<el-select v-model="form.auditStatus" placeholder="请选择审核状态" disabled>
 						<el-option v-for="dict in audit_status" :key="dict.value" :label="dict.label"
 							:value="dict.value"></el-option>
 					</el-select>
