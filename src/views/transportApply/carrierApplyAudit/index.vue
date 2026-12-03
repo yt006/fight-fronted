@@ -19,9 +19,9 @@
 				</el-select>
 			</el-form-item>
 
-			<el-form-item label="申请人" prop="applyUserName">
-				<el-select v-model="queryParams.applyUserName" placeholder="请选择申请人" clearable>
-					<el-option label="请选择字典生成" value="" />
+			<el-form-item label="申请人" prop="applyUser">
+				<el-select v-model="queryParams.applyUser" placeholder="请选择申请人" clearable>
+					<el-option v-for="u in userOptions" :key="u.userId" :label="u.nickName" :value="u.userId" />
 				</el-select>
 			</el-form-item>
 
@@ -34,9 +34,9 @@
 					<el-option v-for="dict in apply_status" :key="dict.value" :label="dict.label" :value="dict.value" />
 				</el-select>
 			</el-form-item>
-			<el-form-item label="审核人" prop="auditUserName">
-				<el-select v-model="queryParams.auditUserName" placeholder="请选择审核人" clearable>
-					<el-option label="请选择字典生成" value="" />
+			<el-form-item label="审核人" prop="auditUser">
+				<el-select v-model="queryParams.auditUser" placeholder="请选择审核人" clearable>
+					<el-option v-for="u in userOptions" :key="u.userId" :label="u.nickName" :value="u.userId" />
 				</el-select>
 			</el-form-item>
 
@@ -206,6 +206,7 @@
 		ElMessageBox
 	} from 'element-plus'
 	import {listCustomer} from"@/api/sale/customer"
+	import {listUser} from"@/api/system/user"
 	const {
 		proxy
 	} = getCurrentInstance();
@@ -250,6 +251,7 @@
 	} = toRefs(data);
 
 	const customerOptions=ref([]);
+	const userOptions=ref([])
 	/** 查询产品承运申请列表 */
 	function getList() {
 		loading.value = true;
@@ -397,6 +399,12 @@
 			getList()
 		})
 	}
+	function getListUser(){
+			listUser().then(res=>{
+				userOptions.value=res.rows
+			})
+		}
 	getList();
 	getCustomerOption()
+	getListUser()
 </script>
