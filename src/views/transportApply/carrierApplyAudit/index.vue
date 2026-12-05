@@ -84,7 +84,7 @@
 			<el-table-column label="编号" align="center" prop="id" />
 			<el-table-column label="单据号" align="center" prop="serialNo" />
 			<el-table-column label="出库单号" align="center" prop="outId" />
-			<el-table-column label="发货单号" align="center" prop="saleId" />
+			<el-table-column label="发货单号" align="center" prop="saleDeliveryNo" />
 			<el-table-column label="客户" align="center" prop="customerName" />
 			
 			<el-table-column label="收货地址" align="center" prop="shippingAddress" />

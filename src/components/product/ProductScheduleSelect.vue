@@ -53,13 +53,13 @@
 
     <el-table v-loading="loading" :data="productScheduleList">
       <el-table-column label="编号" align="center" prop="id"  />
-      <el-table-column label="计划号" align="center" prop="planNo"  width="200" />
-      <el-table-column label="物料" align="center" prop="materialName"  width="200" />
-      <el-table-column label="型号" prop="materialModel" width="200" >
+      <el-table-column label="计划号" align="center" prop="planSerialNo"  width="200" />
+      <el-table-column label="物料" align="center" prop="productName"  width="200" />
+      <el-table-column label="型号" prop="productModel" width="200" >
       </el-table-column>
-      <el-table-column label="规格" prop="materialSpecification" width="200" >
+      <el-table-column label="规格" prop="productSpecification" width="200" >
       </el-table-column>
-      <el-table-column label="单位" prop="materialUnit" width="200" >
+      <el-table-column label="单位" prop="productUnit" width="200" >
       </el-table-column>
       <el-table-column label="BOM" align="center" prop="bomId" :formatter="bomIdFormat"  width="200" />
       <el-table-column label="生产线" align="center" prop="productLineId" :formatter="productLineIdFormat"  width="200" />

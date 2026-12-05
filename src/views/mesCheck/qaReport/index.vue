@@ -113,6 +113,7 @@
 		equipmentName:null, //查询设备名称
 		params:{} //过滤日期
 	})
+	//算合格数量
 	function passNumber(row){
 		if(row.checkResult==1){
 			return row.checkQuantity
