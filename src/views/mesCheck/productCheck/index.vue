@@ -76,7 +76,7 @@
 			</el-table-column>
 			<el-table-column label="检验项" align="center" prop="checkItemName" />
 			<el-table-column label="生产数量" align="center" prop="productQuantity" />
-			<el-table-column label="抽检数量" align="center" prop="checkQuantity" />
+			<el-table-column label="采样数量" align="center" prop="checkQuantity" />
 			<el-table-column label="检验值" align="center" prop="checkValue" />
 			<el-table-column label="阈值上限" align="center" prop="maxValue" />
 			<el-table-column label="阈值下限" align="center" prop="minValue" />
@@ -203,35 +203,20 @@
 			checkDate: null
 		},
 		rules: {
-			productFinishNo: [{
+			jobName: [{
 				required: true,
-				message: "完工单号不能为空",
+				message: "作业名称不能为空",
+				trigger: "blur"
+			}],
+			productName: [{
+				required: true,
+				message: "物料名称不能为空",
 				trigger: "blur"
 			}],
 			checkQuantity: [{
 				required: true,
-				message: "抽检数量不能为空",
+				message: "采样数量不能为空",
 				trigger: "blur"
-			}],
-			checkValue: [{
-				required: true,
-				message: "检验值不能为空",
-				trigger: "blur"
-			}],
-			checkResult: [{
-				required: true,
-				message: "检验结果不能为空",
-				trigger: "change"
-			}],
-			remark: [{
-				required: true,
-				message: "备注不能为空",
-				trigger: "blur"
-			}],
-			checkItemName: [{
-				required: true,
-				message: "检验标准不能为空",
-				trigger: "change"
 			}],
 		}
 

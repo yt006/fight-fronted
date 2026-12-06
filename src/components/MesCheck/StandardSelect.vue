@@ -32,7 +32,7 @@
     <el-table v-loading="loading" :data="standardList" @selection-change="handleSelectionChange">
       <el-table-column v-if="!isSingle" type="selection"  align="center"  width="200" />
       <el-table-column label="编号" align="center" prop="id"  />
-      <el-table-column label="物料名称" align="center" prop="materialName"  width="200" />
+      <el-table-column label="物料名称" align="center" prop="productName"  width="200" />
       <el-table-column label="检验项目" align="center" prop="checkItemName"  width="200" />
       <el-table-column label="检验类型" align="center" prop="checkType" :formatter="checkTypeFormat"  width="200" />
       <el-table-column label="标准值上限" align="center" prop="maxValue"  width="200" />
