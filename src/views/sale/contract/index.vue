@@ -565,6 +565,8 @@ import { ref } from "vue";
 		if(list&&list.length>0){
 			const row=list[0]
 			console.log(row)
+			form.value.customerId=row.customerId  //数据库存的客户id对照id查客户名称，返回回填客户名称
+			form.value.orderId=row.id    //数据库存的订单id，对照id查金额合计，返回回填金额合计
 			form.value.orderNo=row.orderNo
 			form.value.customerName=row.customerName
 			form.value.sumMoney=row.orderAmount
@@ -583,7 +585,6 @@ import { ref } from "vue";
 	function handleMaterialSelected(list){
 			if(list&&list.length>0){
 				const row=list[0]
-				
 				currentDetailRow.value.materialId = row.id;
 				currentDetailRow.value.materialName=row.name
 				currentDetailRow.value.materialModel=row.model

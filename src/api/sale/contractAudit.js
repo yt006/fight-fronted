@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询销售合同列表
 export function listContractAudit(query) {
   return request({
-    url: '/sale/contractAudit/list',
+    url: '/sale/contract/list',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listContractAudit(query) {
 // 查询销售合同详细
 export function getContractAudit(id) {
   return request({
-    url: '/sale/contractAudit/' + id,
+    url: '/sale/contract/' + id,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getContractAudit(id) {
 // 新增销售合同
 export function addContractAudit(data) {
   return request({
-    url: '/sale/contractAudit',
+    url: '/sale/contract',
     method: 'post',
     data: data
   })
@@ -29,7 +29,7 @@ export function addContractAudit(data) {
 // 修改销售合同
 export function updateContractAudit(data) {
   return request({
-    url: '/sale/contractAudit',
+    url: '/sale/contract',
     method: 'put',
     data: data
   })
