@@ -599,6 +599,8 @@ import { ref } from "vue";
 			userOptions.value=res.rows
 		})
 	}
+	
+	//先执行listCustomer()，把他执行的东西赋给res，然后执行then里面的，执行完的结果的值赋给customerOption
 	function getCustomerOption(){
 		listCustomer().then(res=>{
 			customerOption.value=res.rows
