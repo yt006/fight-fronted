@@ -205,7 +205,7 @@ import { ref } from "vue";
 
 	function getCategoryOption(){
 		listMaterialCategory().then(res=>{
-			categoryOption.value=handleTree(res.data,'id','parentId')
+			categoryOption.value=handleTree(res.rows,'id','parentId')
 		})
 	}
 	// const handleClick=(data)=>{
