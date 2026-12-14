@@ -238,9 +238,21 @@ import { getMaterialInfo } from "../../../api/material/materialInfo";
 	const {
 		proxy
 	} = getCurrentInstance();
-	const {
-		wms_replenish_status_one
-	} = proxy.useDict('wms_replenish_status_one')
+	const wms_replenish_status_one=[
+		{
+			value:'1',
+			label:'未采购'
+		},
+		{
+			value:'2',
+			label:'采购中'
+		},
+		{
+			value:'3',
+			label:'已入库'
+		}
+	]
+	
 	const {
 		apply_status
 	} = proxy.useDict('apply_status')
@@ -424,16 +436,16 @@ import { getMaterialInfo } from "../../../api/material/materialInfo";
 	}
 	
 	
-	//申请采购清单
-	// function handleOn(row) {
-	// 	// const _ids = row.id || ids.value;
-	// 	proxy.$modal.confirm('是否确认生成采购申请清单').then(function() {
-	// 		return delReplenishApply(row.id);
-	// 	}).then(() => {
-	// 		getList();
-	// 		proxy.$modal.msgSuccess("生成采购申请成功");
-	// 	}).catch(() => {});
-	// }
+
+	function handleOn(row) {
+		const _ids = row.id || ids.value;
+			proxy.$modal.confirm('是否确认生成采购申请清单').then(function() {
+				return delReplenishApply(_ids);
+			}).then(() => {
+				getList();
+				proxy.$modal.msgSuccess("删除成功");
+			}).catch(() => {});
+		}
 
 	/** 补货申请明细序号 */
 	function rowWmsReplenishApplyDetailIndex({

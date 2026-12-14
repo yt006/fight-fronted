@@ -55,7 +55,7 @@
       <el-table-column label="型号" align="center" prop="materialModel"  width="200" />
       <el-table-column label="规格" align="center" prop="materialSpecification"  width="200" />
       <el-table-column label="单位" align="center" prop="materialUnit"  width="200" />
-      <el-table-column label="仓库" align="center" prop="warehouseName"  width="200" />
+      <el-table-column label="仓库" align="center" prop="whName"  width="200" />
       <el-table-column label="库区" align="center" prop="whRegionName"  width="200" />
       <el-table-column label="库位" align="center" prop="whLocationName"  width="200" />
       <el-table-column label="生产批号" align="center" prop="batchNo"  width="200" />
